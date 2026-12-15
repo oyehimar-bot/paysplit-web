@@ -101,7 +101,7 @@ The browser tests also check part of WCAG 2.2 AA:
 
 **Not checked:**
 
-- the real API: every response in these tests is mocked. The README lists the few calls that were tried against the real one,
+- the real API: every response in these tests is mocked. The README lists what was tried by hand against the real one on the live site, and what wasn't,
 - a screen reader, and the full manual WCAG audit, which QA does separately,
 - Safari, Firefox and real phones, including the camera and photos taken with one,
 - load, and a security test by a third party.

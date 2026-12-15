@@ -97,11 +97,22 @@ These checks don't replace a screen reader test or a manual WCAG audit.
 
 ## What was checked against the real API
 
-The automated tests use mocked answers only. Separately, these calls were tried once against the hosted API, on 15 December 2026, with a new test account and made-up data.
+The automated tests use mocked answers only. Separately, these parts were tried against the hosted API on 15 and 16 December 2026, with a new test account and made-up data. The second round was on the live site.
 
-**Worked:** sign-up, the email code, setting a password, `GET /auth/me`, KYC countries and status, the Salary Account before it is issued, empty lists (transactions, notifications, Wallets, activity, Beneficiaries, Split Rules, Split Runs), `PUT /setup/income`, creating a Wallet, the bank list and the accent colours. That run also showed the real shapes of the setup checklist, the Split Rules summary, the Wallet count and the KYC steps, and the app was changed to match them. The mocks now use those shapes.
+**Worked:**
 
-**Not checked:** sending KYC details, everything behind KYC approval (saving a Beneficiary or Split Rule, an active Salary Account, a Split Run, transactions with data, the receipt, CSV rows), Settings, notifications with data, editing, moving or deleting a Wallet, and logging in again. The API documentation gives no test BVN, NIN or ID, so KYC approval couldn't be reached.
+- sign-up, the email code, setting a password, and logging in again,
+- the dashboard for a new Customer: the setup checklist, the verification prompt and the empty states,
+- Settings: changing the name, the salary and the notification preferences. Each change was still there after a reload,
+- Wallets: creating one, editing it and deleting it,
+- the saved salary on Split Rules, and the prompt to verify your identity on Beneficiaries and Split Rules,
+- empty lists for transactions, notifications, Beneficiaries, Split Rules and Split Runs, plus the bank list, accent colours, and KYC countries and status.
+
+On the live site, the landing page and six signed-in pages (Dashboard, Split Rules, Destination, Transactions, Settings, KYC) didn't scroll sideways at 390 and 768 px.
+
+This also showed the real shapes of the setup checklist, the Split Rules summary, the Wallet count and the KYC steps. The app was changed to match them, and the mocks now use those shapes.
+
+**Not checked:** sending KYC details, and everything behind KYC approval: saving a Beneficiary or Split Rule, an active Salary Account, a Split Run, transactions with data, the receipt and CSV rows. Moving money out of a Wallet, notifications with data, the profile photo and changing the password weren't tried either. The API documentation gives no test BVN, NIN or ID, so KYC approval couldn't be reached.
 
 ## Assumptions about undocumented auth response bodies
 
