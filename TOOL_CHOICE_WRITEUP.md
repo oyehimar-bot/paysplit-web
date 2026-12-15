@@ -99,6 +99,11 @@ The browser tests also check part of WCAG 2.2 AA:
 - Ten dialogs keep focus inside, close with Escape and return focus.
 - A toast doesn't cover the focused control.
 
+**Known layout gaps:**
+
+- When only the text is enlarged to 200%, most app pages scroll sideways. Normal browser zoom at 200% is fine.
+- At 320 px with wider text spacing, the Dashboard scrolls sideways by 3 px.
+
 **Not checked:**
 
 - the real API: every response in these tests is mocked. The README lists what was tried by hand against the real one on the live site, and what wasn't,
