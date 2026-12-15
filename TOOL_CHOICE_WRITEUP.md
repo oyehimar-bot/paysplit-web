@@ -86,7 +86,7 @@ Run on 16 December 2026, on the final code, on one Mac:
 
 | Check | Result |
 | --- | --- |
-| `npm run check`: types, ESLint, unit and component tests, production build | Passed. 553 tests in 34 files, no lint or type errors. |
+| `npm run check`: types, ESLint, unit and component tests, production build | Passed. 554 tests in 34 files, no lint or type errors. |
 | `npm run test:e2e`: Chrome, on a production build | Passed. 36 tests. |
 
 The tests cover Minor Unit maths, Split Rule limits, the private-page guard, unconfirmed money attempts, and the core flows from sign-up to a printed receipt.
