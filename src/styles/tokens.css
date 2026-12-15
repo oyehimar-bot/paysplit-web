@@ -1,0 +1,669 @@
+/* ==========================================================================
+   PaySplit Web — Design Tokens (customer app, light theme)
+   --------------------------------------------------------------------------
+   Status: FIGMA-ALIGNED (v2, 2026-12-14). Layer 1 is sampled from the Figma
+   prototype and tuned
+   where a sampled value fails WCAG 2.2 AA.
+   Components only read LAYER 2/3, so palette changes need no component edits.
+
+   Layers:
+     1. Palette   --palette-*        raw values, never used in components
+     2. Semantic  --color-*, --font-*, --space-*, --radius-*, ...  (use these)
+     3. Component --button-*, --input-*, --badge-*, --alloc-*, ...  (per part)
+
+   Money is always rendered with font-variant-numeric: tabular-nums.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ------------------------------------------------------------------------
+     LAYER 1 — PALETTE (primitives) · sampled from Figma prototype, Dec 2026
+     ------------------------------------------------------------------------ */
+
+  /* Ink: neutrals. 0/25/50/100/150/200 and 900/950 are Figma samples;
+     the mid steps are tuned so text and input borders pass WCAG AA. */
+  --palette-ink-0: #ffffff;      /* Figma: modal / card surface */
+  --palette-ink-25: #fbfdff;     /* Figma: app canvas */
+  --palette-ink-50: #f9f9f9;     /* Figma: table / panel bg */
+  --palette-ink-100: #f1f3f5;    /* Figma: dividers */
+  --palette-ink-150: #edeff1;    /* Figma: input border (decorative tint only) */
+  --palette-ink-200: #ececec;    /* Figma: segmented tab bg */
+  --palette-ink-300: #d5d9de;
+  --palette-ink-400: #9aa1aa;
+  --palette-ink-450: #858c97;    /* input boundary, >=3:1 on canvas (SC 1.4.11) */
+  --palette-ink-500: #636a75;
+  --palette-ink-600: #4b5260;
+  --palette-ink-700: #374151;
+  --palette-ink-800: #1f2328;
+  --palette-ink-900: #171918;    /* Figma: headings / body ink */
+  --palette-ink-950: #0a0a0a;    /* Figma: landing + dashboard hero */
+
+  /* Navy: hero glow (Figma) */
+  --palette-navy-900: #0a1d28;
+  --palette-navy-800: #132735;
+  --palette-navy-600: #6b7c8a;   /* outline buttons on hero, >=3:1 on glow */
+  --palette-navy-300: #a9b4be;   /* secondary text on hero */
+
+  /* Sky: brand. 500 is the Figma brand blue (decorative / large / on dark).
+     600+ carry white text and links on light surfaces. */
+  --palette-sky-50: #eef7fe;     /* Figma: stat card tint */
+  --palette-sky-100: #d9ecfc;
+  --palette-sky-200: #b5dbf9;
+  --palette-sky-300: #84c4f7;
+  --palette-sky-400: #5ab5f6;
+  --palette-sky-450: #2a96e0;    /* chart series: lightest sky with >=3:1 on canvas */
+  --palette-sky-500: #34a7f5;    /* Figma brand. White on it = 2.63:1, never for text */
+  --palette-sky-600: #1677bd;    /* primary button fill: white text 4.76:1 */
+  --palette-sky-700: #12639e;
+  --palette-sky-800: #0f5285;
+  --palette-sky-900: #0c416a;
+
+  /* Status hues */
+  --palette-green-50: #eff5f0;   /* Figma: success pill bg */
+  --palette-green-100: #d5ecd9;
+  --palette-green-500: #0f9522;  /* Figma: green */
+  --palette-green-600: #0c8a1e;
+  --palette-green-700: #0b6e19;
+  --palette-green-800: #0a5615;
+
+  --palette-amber-50: #fff7e0;
+  --palette-amber-100: #fdebb8;
+  --palette-amber-500: #d99a00;
+  --palette-amber-600: #a86f00;
+  --palette-amber-700: #8a5a00;
+  --palette-amber-800: #6e4700;
+
+  --palette-orange-50: #fff3ef;
+  --palette-orange-100: #ffdcd1;
+  --palette-orange-500: #fc4f24; /* Figma: orange */
+  --palette-orange-600: #c73a14;
+  --palette-orange-700: #a6300f;
+  --palette-orange-800: #80250b;
+
+  --palette-red-50: #f5eded;     /* Figma: "Unavailable" pill bg */
+  --palette-red-100: #f6d6d6;
+  --palette-red-500: #e5484d;
+  --palette-red-600: #c9262c;
+  --palette-red-700: #a51d22;
+  --palette-red-800: #7f1a1d;
+
+  /* Wallet accent hues (API: GET /wallets/accent-colors).
+     green / orange / purple solid + subtle are Figma samples; the other five
+     are drawn in the same saturated, white-tinted style. */
+  --palette-accent-green-solid: #0f9522;
+  --palette-accent-green-subtle: #f6fff9;
+  --palette-accent-green-text: #0b6e19;
+
+  --palette-accent-orange-solid: #fc4f24;
+  --palette-accent-orange-subtle: #fff8f7;
+  --palette-accent-orange-text: #b2330f;
+
+  --palette-accent-purple-solid: #8a39f5;
+  --palette-accent-purple-subtle: #faf6ff;
+  --palette-accent-purple-text: #6a22cc;
+
+  --palette-accent-blue-solid: #1673c4;
+  --palette-accent-blue-subtle: #f4faff;
+  --palette-accent-blue-text: #12639e;
+
+  --palette-accent-red-solid: #d7193f;
+  --palette-accent-red-subtle: #fff5f7;
+  --palette-accent-red-text: #a8132f;
+
+  --palette-accent-yellow-solid: #b28400;
+  --palette-accent-yellow-subtle: #fffaeb;
+  --palette-accent-yellow-text: #775800;
+
+  --palette-accent-teal-solid: #0b8276;
+  --palette-accent-teal-subtle: #f2fcfa;
+  --palette-accent-teal-text: #0a6b61;
+
+  --palette-accent-pink-solid: #c9338f;
+  --palette-accent-pink-subtle: #fff5fb;
+  --palette-accent-pink-text: #a1216e;
+
+  /* ------------------------------------------------------------------------
+     LAYER 2 — SEMANTIC
+     ------------------------------------------------------------------------ */
+
+  /* Backgrounds */
+  --color-bg-canvas: var(--palette-ink-25);          /* app background */
+  --color-bg-surface: var(--palette-ink-0);          /* cards, modals, top nav */
+  --color-bg-surface-raised: var(--palette-ink-0);   /* menus, modals (+shadow) */
+  --color-bg-subtle: var(--palette-ink-50);          /* table header, inner panels */
+  --color-bg-sunken: var(--palette-ink-100);         /* tracks, wells, skeleton base */
+  --color-bg-hover: var(--palette-ink-50);
+  --color-bg-selected: var(--palette-sky-50);
+  --color-bg-inverse: var(--palette-ink-900);        /* toasts, tooltips */
+  --color-bg-overlay: rgb(10 10 10 / 0.6);           /* modal scrim */
+  --color-bg-brand: var(--palette-sky-600);
+  --color-bg-brand-subtle: var(--palette-sky-50);    /* stat card tint */
+
+  /* Hero (landing + dashboard greeting band) */
+  --color-bg-hero: var(--palette-ink-950);
+  --color-bg-hero-glow-from: var(--palette-navy-900);
+  --color-bg-hero-glow-to: var(--palette-navy-800);
+  --gradient-hero: radial-gradient(120% 140% at 20% 100%, #132735 0%, #0a1d28 38%, #0a0a0a 72%);
+  --color-text-on-hero: var(--palette-ink-0);
+  --color-text-on-hero-muted: var(--palette-navy-300);
+  --color-text-brand-on-hero: var(--palette-sky-500); /* links / accents on dark */
+  --color-border-on-hero: var(--palette-navy-600);    /* outline buttons on dark */
+
+  /* Text */
+  --color-text-primary: var(--palette-ink-900);
+  --color-text-secondary: var(--palette-ink-600);
+  --color-text-muted: var(--palette-ink-500);        /* >=4.5:1 on surface, canvas, subtle, sunken, segmented */
+  --color-text-disabled: var(--palette-ink-400);     /* exempt (1.4.3), never sole info */
+  --color-text-inverse: var(--palette-ink-0);
+  --color-text-on-brand: var(--palette-ink-0);
+  --color-text-brand: var(--palette-sky-700);        /* on surface AND on bg-selected */
+  --color-text-link: var(--palette-sky-600);         /* closest AA match to Figma link blue */
+  --color-text-link-hover: var(--palette-sky-700);
+
+  /* Borders */
+  --color-border-subtle: var(--palette-ink-100);     /* Figma dividers, decorative only */
+  --color-border-default: var(--palette-ink-150);    /* card outlines (decorative) */
+  --color-border-strong: var(--palette-ink-450);     /* input boundaries: >=3:1 (1.4.11) */
+  --color-border-brand: var(--palette-sky-600);
+
+  /* Actions. Primary = deep sky + white (4.76:1). Figma's #34A7F5 + white
+     fails AA (2.63:1), so the brand tint is kept for decoration only. */
+  --color-action-primary: var(--palette-sky-600);
+  --color-action-primary-hover: var(--palette-sky-700);
+  --color-action-primary-active: var(--palette-sky-800);
+  --color-action-on-primary: var(--palette-ink-0);
+  --color-action-secondary: var(--palette-ink-0);
+  --color-action-secondary-hover: var(--palette-ink-50);
+  --color-action-on-secondary: var(--palette-ink-900);
+  --color-action-secondary-on-hero: transparent;      /* "Export" outline button on dark */
+  --color-action-danger: var(--palette-red-600);
+  --color-action-danger-hover: var(--palette-red-700);
+  --color-action-on-danger: var(--palette-ink-0);
+  --color-action-disabled: var(--palette-ink-200);
+  --color-action-on-disabled: var(--palette-ink-500);
+
+  /* Decorative brand (charts, rings, illustrations, hero glow). Never text on light. */
+  --color-brand-decorative: var(--palette-sky-500);
+  --color-brand-decorative-subtle: var(--palette-sky-100);
+
+  /* Focus (2.4.7 visible, 2.4.11 not obscured, ring >=3:1 vs canvas & surface) */
+  --color-focus-ring: var(--palette-sky-600);
+  --color-focus-ring-inverse: var(--palette-ink-0);  /* on bg-inverse / bg-brand / hero */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --focus-ring: 0 0 0 var(--focus-ring-offset) var(--color-bg-surface),
+                0 0 0 calc(var(--focus-ring-offset) + var(--focus-ring-width)) var(--color-focus-ring);
+
+  /* Money direction (never colour-only: always prefix + / − and a label) */
+  --color-money-credit: var(--palette-green-700);
+  --color-money-debit: var(--palette-ink-900);
+  --color-money-pending: var(--palette-ink-600);
+
+  /* Status tones: bg (badge/banner fill), fg (text on bg AND on surface),
+     border (>=3:1 on surface), icon (>=3:1 on bg & surface) */
+  --color-status-neutral-bg: var(--palette-ink-100);
+  --color-status-neutral-fg: var(--palette-ink-700);
+  --color-status-neutral-border: var(--palette-ink-500);
+  --color-status-neutral-icon: var(--palette-ink-500);
+
+  --color-status-info-bg: var(--palette-sky-50);
+  --color-status-info-fg: var(--palette-sky-700);
+  --color-status-info-border: var(--palette-sky-600);
+  --color-status-info-icon: var(--palette-sky-600);
+
+  --color-status-pending-bg: var(--palette-amber-50);
+  --color-status-pending-fg: var(--palette-amber-800);
+  --color-status-pending-border: var(--palette-amber-600);
+  --color-status-pending-icon: var(--palette-amber-600);
+
+  --color-status-attention-bg: var(--palette-orange-50);
+  --color-status-attention-fg: var(--palette-orange-700);
+  --color-status-attention-border: var(--palette-orange-600);
+  --color-status-attention-icon: var(--palette-orange-600);
+
+  --color-status-success-bg: var(--palette-green-50);
+  --color-status-success-fg: var(--palette-green-700);
+  --color-status-success-border: var(--palette-green-600);
+  --color-status-success-icon: var(--palette-green-600);
+
+  --color-status-danger-bg: var(--palette-red-50);
+  --color-status-danger-fg: var(--palette-red-700);
+  --color-status-danger-border: var(--palette-red-600);
+  --color-status-danger-icon: var(--palette-red-600);
+
+  /* Domain status → tone. Components pick a tone via these aliases so the
+     mapping lives in one place. (label + icon always shown with the colour) */
+  /* KYC */
+  --status-kyc-not_started: neutral;
+  --status-kyc-in_progress: info;
+  --status-kyc-pending_review: pending;
+  --status-kyc-action_required: attention;
+  --status-kyc-approved: success;
+  --status-kyc-rejected: danger;
+  /* Salary Account */
+  --status-salary-account-not_issued: neutral;
+  --status-salary-account-pending: pending;
+  --status-salary-account-active: success;
+  --status-salary-account-failed: danger;
+  --status-salary-account-closed: neutral;
+  /* Split Run / Ledger Transaction */
+  --status-run-pending: pending;
+  --status-run-processing: info;
+  --status-run-success: success;
+  --status-run-partially_completed: attention;
+  --status-run-failed: danger;
+  --status-run-retrying: info;
+  --status-run-skipped: neutral;
+  --status-run-reversed: neutral;
+  /* Split Rule / Beneficiary */
+  --status-rule-active: success;
+  --status-rule-paused: neutral;
+
+  /* Wallet accents (accentColor enum). solid = fills, dots, bar segments
+     (>=3:1 on surface); subtle = tinted card/icon bg; text = labels on subtle
+     or surface (>=4.5:1); on-solid = text placed on solid (>=4.5:1). */
+  --color-wallet-green-solid: var(--palette-accent-green-solid);
+  --color-wallet-green-subtle: var(--palette-accent-green-subtle);
+  --color-wallet-green-text: var(--palette-accent-green-text);
+  --color-wallet-green-on-solid: var(--palette-ink-950);
+
+  --color-wallet-orange-solid: var(--palette-accent-orange-solid);
+  --color-wallet-orange-subtle: var(--palette-accent-orange-subtle);
+  --color-wallet-orange-text: var(--palette-accent-orange-text);
+  --color-wallet-orange-on-solid: var(--palette-ink-950);
+
+  --color-wallet-purple-solid: var(--palette-accent-purple-solid);
+  --color-wallet-purple-subtle: var(--palette-accent-purple-subtle);
+  --color-wallet-purple-text: var(--palette-accent-purple-text);
+  --color-wallet-purple-on-solid: var(--palette-ink-0);
+
+  --color-wallet-blue-solid: var(--palette-accent-blue-solid);
+  --color-wallet-blue-subtle: var(--palette-accent-blue-subtle);
+  --color-wallet-blue-text: var(--palette-accent-blue-text);
+  --color-wallet-blue-on-solid: var(--palette-ink-0);
+
+  --color-wallet-red-solid: var(--palette-accent-red-solid);
+  --color-wallet-red-subtle: var(--palette-accent-red-subtle);
+  --color-wallet-red-text: var(--palette-accent-red-text);
+  --color-wallet-red-on-solid: var(--palette-ink-0);
+
+  --color-wallet-yellow-solid: var(--palette-accent-yellow-solid);
+  --color-wallet-yellow-subtle: var(--palette-accent-yellow-subtle);
+  --color-wallet-yellow-text: var(--palette-accent-yellow-text);
+  --color-wallet-yellow-on-solid: var(--palette-ink-950);
+
+  --color-wallet-teal-solid: var(--palette-accent-teal-solid);
+  --color-wallet-teal-subtle: var(--palette-accent-teal-subtle);
+  --color-wallet-teal-text: var(--palette-accent-teal-text);
+  --color-wallet-teal-on-solid: var(--palette-ink-0);
+
+  --color-wallet-pink-solid: var(--palette-accent-pink-solid);
+  --color-wallet-pink-subtle: var(--palette-accent-pink-subtle);
+  --color-wallet-pink-text: var(--palette-accent-pink-text);
+  --color-wallet-pink-on-solid: var(--palette-ink-0);
+
+  /* Beneficiary has no accentColor in the API: one shared neutral swatch
+     plus a stripe pattern so it never reads as a Wallet. */
+  --color-beneficiary-solid: var(--palette-ink-600);
+  --color-beneficiary-subtle: var(--palette-ink-100);
+  --color-beneficiary-text: var(--palette-ink-700);
+  --color-beneficiary-on-solid: var(--palette-ink-0);
+
+  /* Typography */
+  --font-sans: "Inter", "Inter Variable", ui-sans-serif, system-ui, -apple-system,
+               "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-sans);                  /* Figma: Inter everywhere */
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-numeric: tabular-nums;                       /* font-variant-numeric */
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* size / line-height pairs (rem, 16px root) */
+  --text-xs: 0.75rem;     --leading-xs: 1rem;        /* 12/16 meta, captions */
+  --text-sm: 0.875rem;    --leading-sm: 1.25rem;     /* 14/20 secondary, table */
+  --text-base: 1rem;      --leading-base: 1.5rem;    /* 16/24 body, inputs */
+  --text-lg: 1.125rem;    --leading-lg: 1.625rem;    /* 18/26 card titles */
+  --text-xl: 1.25rem;     --leading-xl: 1.75rem;     /* 20/28 section titles */
+  --text-2xl: 1.5rem;     --leading-2xl: 2rem;       /* 24/32 page titles mobile */
+  --text-3xl: 1.875rem;   --leading-3xl: 2.25rem;    /* 30/36 page titles desktop */
+  --text-4xl: 2.25rem;    --leading-4xl: 2.5rem;     /* 36/40 balance figure */
+  --text-5xl: 3rem;       --leading-5xl: 3.25rem;    /* 48/52 hero balance (lg+) */
+
+  --tracking-tight: -0.02em;   /* display & balances */
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;     /* overlines, all-caps labels */
+
+  /* Spacing (4px base) */
+  --space-0: 0;
+  --space-0-5: 0.125rem;  /* 2  */
+  --space-1: 0.25rem;     /* 4  */
+  --space-2: 0.5rem;      /* 8  */
+  --space-3: 0.75rem;     /* 12 */
+  --space-4: 1rem;        /* 16 */
+  --space-5: 1.25rem;     /* 20 */
+  --space-6: 1.5rem;      /* 24 */
+  --space-8: 2rem;        /* 32 */
+  --space-10: 2.5rem;     /* 40 */
+  --space-12: 3rem;       /* 48 */
+  --space-16: 4rem;       /* 64 */
+  --space-20: 5rem;       /* 80 */
+
+  /* Radii */
+  --radius-xs: 4px;     /* badges, checkboxes */
+  --radius-sm: 6px;     /* inputs, small buttons */
+  --radius-md: 8px;     /* buttons */
+  --radius-lg: 12px;    /* cards */
+  --radius-xl: 16px;    /* modals, sheets */
+  --radius-2xl: 24px;   /* hero balance card */
+  --radius-full: 9999px;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgb(12 15 21 / 0.06);
+  --shadow-sm: 0 1px 3px rgb(12 15 21 / 0.08), 0 1px 2px rgb(12 15 21 / 0.04);
+  --shadow-md: 0 4px 12px rgb(12 15 21 / 0.08), 0 2px 4px rgb(12 15 21 / 0.04);
+  --shadow-lg: 0 12px 32px rgb(12 15 21 / 0.12), 0 4px 8px rgb(12 15 21 / 0.06);
+
+  /* Motion */
+  --duration-instant: 80ms;
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 320ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.3, 0, 0, 1.15);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Layers */
+  --z-base: 0;
+  --z-sticky: 100;     /* top nav, bottom nav */
+  --z-sidebar: 200;    /* deprecated (no sidebar in Figma); kept for compatibility */
+  --z-dropdown: 300;
+  --z-overlay: 400;
+  --z-modal: 500;
+  --z-toast: 600;
+
+  /* Layout */
+  --layout-sidebar-width: 264px;       /* deprecated: Figma uses a top nav */
+  --layout-sidebar-rail-width: 72px;   /* deprecated */
+  --layout-topbar-height: 64px;        /* desktop top nav (>=1024) */
+  --layout-topbar-height-mobile: 56px;
+  --layout-bottomnav-height: 64px;
+  --layout-content-max: 1200px;
+  --layout-content-narrow: 640px;      /* forms, KYC, auth */
+  --layout-gutter-mobile: var(--space-4);
+  --layout-gutter-tablet: var(--space-6);
+  --layout-gutter-desktop: var(--space-8);
+  --target-min: 24px;                  /* 2.5.8 AA floor */
+  --target-touch: 44px;                /* our default for every tappable */
+
+  /* ------------------------------------------------------------------------
+     LAYER 3 — COMPONENT
+     ------------------------------------------------------------------------ */
+
+  /* Button */
+  --button-height-sm: 36px;
+  --button-height-md: var(--target-touch);
+  --button-height-lg: 52px;
+  --button-padding-x: var(--space-4);
+  --button-radius: var(--radius-md);
+  --button-font-weight: var(--font-weight-semibold);
+  --button-primary-bg: var(--color-action-primary);
+  --button-primary-bg-hover: var(--color-action-primary-hover);
+  --button-primary-bg-active: var(--color-action-primary-active);
+  --button-primary-fg: var(--color-action-on-primary);
+  --button-secondary-bg: var(--color-action-secondary);
+  --button-secondary-bg-hover: var(--color-action-secondary-hover);
+  --button-secondary-fg: var(--color-action-on-secondary);
+  --button-secondary-border: var(--color-border-strong);
+  --button-danger-bg: var(--color-action-danger);
+  --button-danger-bg-hover: var(--color-action-danger-hover);
+  --button-danger-fg: var(--color-action-on-danger);
+  --button-ghost-fg: var(--color-text-brand);
+  --button-disabled-bg: var(--color-action-disabled);
+  --button-disabled-fg: var(--color-action-on-disabled);
+
+  /* Input */
+  --input-height: var(--target-touch);
+  --input-radius: var(--radius-md);              /* Figma: 8px fields */
+  --input-bg: var(--color-bg-surface);
+  --input-fg: var(--color-text-primary);
+  --input-placeholder: var(--color-text-muted);
+  --input-border: var(--color-border-strong);
+  --input-border-hover: var(--palette-ink-500);
+  --input-border-focus: var(--color-focus-ring);
+  --input-border-invalid: var(--color-status-danger-border);
+  --input-error-fg: var(--color-status-danger-fg);
+  --input-font-size: var(--text-base);          /* 16px: no iOS zoom */
+
+  /* Card */
+  --card-bg: var(--color-bg-surface);
+  --card-border: var(--color-border-subtle);
+  --card-radius: var(--radius-lg);
+  --card-padding: var(--space-5);
+  --card-padding-lg: var(--space-6);
+  --card-shadow: var(--shadow-xs);
+
+  /* Badge (status pill) */
+  --badge-height: 24px;
+  --badge-padding-x: var(--space-2);
+  --badge-radius: var(--radius-full);
+  --badge-font-size: var(--text-xs);
+  --badge-font-weight: var(--font-weight-semibold);
+  --badge-icon-size: 14px;
+
+  /* Banner (inline alert) */
+  --banner-radius: var(--radius-md);
+  --banner-padding: var(--space-4);
+  --banner-border-left-width: 4px;
+
+  /* Toast */
+  --toast-bg: var(--color-bg-inverse);
+  --toast-fg: var(--color-text-inverse);
+  --toast-radius: var(--radius-md);
+  --toast-duration-ms: 6000;   /* pause on hover/focus; errors persist */
+
+  /* Modal / sheet */
+  --modal-bg: var(--color-bg-surface-raised);
+  --modal-radius: var(--radius-xl);
+  --modal-width-sm: 420px;
+  --modal-width-md: 560px;
+  --modal-shadow: var(--shadow-lg);
+  --scrim: var(--color-bg-overlay);
+
+  /* Skeleton */
+  --skeleton-base: var(--color-bg-sunken);
+  --skeleton-highlight: var(--palette-ink-50);
+  --skeleton-radius: var(--radius-sm);
+  --skeleton-shimmer-duration: 1400ms;
+
+  /* Top nav (desktop, Figma). Active = text-primary + semibold + 2px underline */
+  --topnav-bg: var(--color-bg-surface);
+  --topnav-border: var(--color-border-subtle);
+  --topnav-height: var(--layout-topbar-height);
+  --topnav-tab-gap: var(--space-2);
+  --topnav-tab-padding-x: var(--space-3);
+  --topnav-tab-font-size: var(--text-sm);
+  --topnav-tab-fg: var(--color-text-secondary);
+  --topnav-tab-fg-hover: var(--color-text-primary);
+  --topnav-tab-fg-active: var(--color-text-primary);
+  --topnav-tab-weight: var(--font-weight-medium);
+  --topnav-tab-weight-active: var(--font-weight-semibold);
+  --topnav-tab-indicator: var(--color-action-primary);   /* >=3:1 on surface */
+  --topnav-tab-indicator-height: 2px;
+  --topnav-icon-button-size: 36px;                        /* search, bell; >=24 (2.5.8) */
+  --topnav-avatar-size: 28px;
+
+  /* Bottom tab bar (<1024, PaySplit-defined: Figma has no mobile frames) */
+  --bottomnav-bg: var(--color-bg-surface);
+  --bottomnav-border: var(--color-border-subtle);
+  --bottomnav-fg: var(--color-text-secondary);
+  --bottomnav-fg-active: var(--color-text-brand);
+  --bottomnav-indicator: var(--color-action-primary);
+  --bottomnav-label-size: var(--text-xs);
+
+  /* Segmented control (Figma: All Transactions | Wallets | Beneficiaries) */
+  --segmented-bg: var(--palette-ink-200);
+  --segmented-radius: var(--radius-md);
+  --segmented-padding: var(--space-0-5);
+  --segmented-item-bg-active: var(--color-bg-surface);
+  --segmented-item-fg: var(--color-text-secondary);
+  --segmented-item-fg-active: var(--color-text-primary);
+  --segmented-item-shadow-active: var(--shadow-xs);
+
+  /* Hero band (landing, dashboard greeting) */
+  --hero-bg: var(--color-bg-hero);
+  --hero-bg-image: var(--gradient-hero);
+  --hero-fg: var(--color-text-on-hero);
+  --hero-fg-muted: var(--color-text-on-hero-muted);
+  --hero-button-outline: var(--color-border-on-hero);
+  --hero-radius: 0;
+
+  /* Stat card (Figma: Split Allocation, Total in Wallets, Expected Next Split Run) */
+  --stat-card-bg: var(--color-bg-brand-subtle);
+  --stat-card-radius: var(--radius-lg);
+  --stat-card-value-size: var(--text-2xl);
+
+  /* Chart (Salary Allocation & Split Cash Flow, Salary Partition ring) */
+  --chart-wallets: var(--palette-sky-450);          /* data marks need >=3:1 (1.4.11) */
+  --chart-beneficiaries: var(--palette-ink-900);
+  --chart-track: var(--palette-ink-200);
+  --chart-grid: var(--color-border-subtle);
+  --chart-axis-fg: var(--color-text-muted);
+
+  /* Nav items in sheets / avatar menu / bottom nav */
+  --nav-item-height: var(--target-touch);
+  --nav-item-radius: var(--radius-md);
+  --nav-item-fg: var(--color-text-secondary);
+  --nav-item-fg-active: var(--color-text-brand);
+  --nav-item-bg-active: var(--color-bg-selected);
+  --nav-item-indicator: var(--color-action-primary);   /* 3px bar, >=3:1 */
+
+  /* Split Rule allocation bar */
+  --alloc-height: 16px;
+  --alloc-height-compact: 8px;
+  --alloc-radius: var(--radius-full);
+  --alloc-gap: 2px;                                   /* surface-coloured seam */
+  --alloc-track: var(--color-bg-sunken);
+  --alloc-track-border: var(--color-border-strong);   /* track edge >=3:1 */
+  --alloc-segment-min-width: 4px;
+  --alloc-beneficiary: var(--color-beneficiary-solid);
+  --alloc-beneficiary-stripe: repeating-linear-gradient(
+      135deg,
+      var(--color-beneficiary-solid) 0 4px,
+      var(--palette-ink-500) 4px 8px);
+  --alloc-paused-pattern: repeating-linear-gradient(
+      135deg,
+      transparent 0 4px,
+      var(--palette-ink-300) 4px 6px);
+  --alloc-over-bg: var(--color-status-danger-icon);
+  --alloc-over-fg: var(--color-status-danger-fg);
+  --alloc-remaining-fg: var(--color-text-secondary);
+
+  /* Progress (Wallet goal) */
+  --progress-height: 8px;
+  --progress-track: var(--color-bg-sunken);
+  --progress-radius: var(--radius-full);
+
+  /* Receipt (screen + print) */
+  --receipt-width: 560px;
+  --receipt-padding: var(--space-8);
+  --receipt-rule: var(--color-border-default);
+}
+
+/* Reduced motion: kill shimmer, slides and spinners' travel; keep opacity fades */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+    --skeleton-shimmer-duration: 0ms;
+  }
+}
+
+/* Forced colours (Windows High Contrast): let the OS own colours,
+   but keep focus and status shapes visible. */
+@media (forced-colors: active) {
+  :root {
+    --color-focus-ring: Highlight;
+    --alloc-track-border: CanvasText;
+  }
+}
+
+/* ==========================================================================
+   PRINT — receipt (GET /transactions/{id}) via window.print(); no PDF libs
+   ========================================================================== */
+@media print {
+  :root {
+    color-scheme: light;
+    --color-bg-canvas: #ffffff;
+    --color-bg-surface: #ffffff;
+    --color-text-primary: #000000;
+    --color-text-secondary: #333333;
+    --color-text-muted: #444444;
+    --color-border-subtle: #999999;
+    --color-border-default: #666666;
+    --receipt-rule: #000000;
+    --shadow-xs: none;
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+  }
+
+  @page {
+    size: A4;
+    margin: 16mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    font-size: 11pt;
+  }
+
+  /* App chrome off */
+  [data-print="hide"],
+  nav,
+  header[data-app-header],
+  aside[data-app-sidebar],
+  [role="dialog"] [data-print="hide"],
+  button {
+    display: none !important;
+  }
+
+  /* Only the receipt prints */
+  body:has([data-receipt]) main > :not([data-receipt]) {
+    display: none !important;
+  }
+
+  [data-receipt] {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: #000000;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  [data-receipt] dl,
+  [data-receipt] tr,
+  [data-receipt] section {
+    break-inside: avoid;
+  }
+
+  /* Status prints as bordered text, never colour alone */
+  [data-receipt] [data-status] {
+    background: none !important;
+    color: #000000 !important;
+    border: 1px solid #000000 !important;
+  }
+
+  [data-receipt] a[href]::after {
+    content: "";   /* no URL dumps on receipts */
+  }
+}

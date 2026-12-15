@@ -1,0 +1,107 @@
+{
+  "/health": {
+    "status": 200,
+    "sample": {
+      "status": "ok",
+      "uptimeSeconds": 40659
+    }
+  },
+  "/kyc/countries": {
+    "status": 200,
+    "sample": [
+      {
+        "code": "NG",
+        "name": "Nigeria",
+        "dialCode": "+234",
+        "currency": "NGN",
+        "region": "nigeria",
+        "methods": [
+          "bvn",
+          "nin"
+        ]
+      },
+      {
+        "code": "GH",
+        "name": "Ghana",
+        "dialCode": "+233",
+        "currency": "GHS",
+        "region": "international",
+        "methods": [
+          "passport",
+          "drivers_license"
+        ]
+      },
+      {
+        "code": "KE",
+        "name": "Kenya",
+        "dialCode": "+254",
+        "currency": "KES",
+        "region": "international",
+        "methods": [
+          "passport",
+          "drivers_license"
+        ]
+      },
+      {
+        "code": "ZA",
+        "name": "South Africa",
+        "dialCode": "+27",
+        "currency": "ZAR",
+        "region": "international",
+        "methods": [
+          "passport",
+          "drivers_license"
+        ]
+      },
+      {
+        "code": "GB",
+        "name": "United Kingdom",
+        "dialCode": "+44",
+        "currency": "GBP",
+        "region": "international",
+        "methods": [
+          "passport",
+          "drivers_license"
+        ]
+      }
+    ]
+  },
+  "/categories": {
+    "status": 200,
+    "sample": [
+      {
+        "id": "1bfbd459-e6ff-4907-aaf2-5472b99cbd9d",
+        "name": "Emergency",
+        "slug": "emergency"
+      },
+      {
+        "id": "748e79a9-dddf-4f0d-9a5f-2883f6a25083",
+        "name": "Savings",
+        "slug": "savings"
+      },
+      {
+        "id": "6ea6508e-dc31-4b7a-8345-b09c5abd879d",
+        "name": "Vacation",
+        "slug": "vacation"
+      },
+      {
+        "id": "7e9b9911-ad5e-4551-8ce0-5353f6ba2881",
+        "name": "Investment",
+        "slug": "investment"
+      },
+      {
+        "id": "888e5909-2a20-4478-b0e5-cc5dfeb533de",
+        "name": "Rent & Housing",
+        "slug": "rent-housing"
+      }
+    ]
+  },
+  "/banks": {
+    "status": 401,
+    "error": "{\"message\":\"Missing or invalid Authorization header\",\"error\":\"Unauthorized\",\"statusCode\":401}"
+  },
+  "/wallets/accent-colors": {
+    "status": 401,
+    "error": "{\"message\":\"Missing or invalid Authorization header\",\"error\":\"Unauthorized\",\"statusCode\":401}"
+  }
+}

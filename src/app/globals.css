@@ -1,0 +1,146 @@
+@import "tailwindcss";
+/* Design tokens. */
+@import "../styles/tokens.css";
+
+/*
+ * Tailwind bridge. Utilities read the semantic (--color-*) and component
+ * tokens from tokens.css, so swapping the palette needs no component edits.
+ * Tailwind's default palette is removed so only tokens can be used.
+ */
+@theme {
+  --color-*: initial;
+}
+
+@theme inline {
+  /* surfaces */
+  --color-canvas: var(--color-bg-canvas);
+  --color-surface: var(--color-bg-surface);
+  --color-raised: var(--color-bg-surface-raised);
+  --color-sunken: var(--color-bg-sunken);
+  --color-hover: var(--color-bg-hover);
+  --color-selected: var(--color-bg-selected);
+  --color-inverse: var(--color-bg-inverse);
+
+  /* text */
+  --color-fg: var(--color-text-primary);
+  --color-fg-secondary: var(--color-text-secondary);
+  --color-fg-muted: var(--color-text-muted);
+  --color-fg-disabled: var(--color-text-disabled);
+  --color-fg-inverse: var(--color-text-inverse);
+  --color-fg-brand: var(--color-text-brand);
+  --color-link: var(--color-text-link);
+  --color-link-hover: var(--color-text-link-hover);
+
+  /* lines */
+  --color-line: var(--color-border-subtle);
+  --color-line-default: var(--color-border-default);
+  --color-line-strong: var(--color-border-strong);
+
+  /* brand / actions */
+  --color-brand: var(--color-action-primary);
+  --color-brand-hover: var(--color-action-primary-hover);
+  --color-brand-subtle: var(--color-bg-brand-subtle);
+  --color-on-brand: var(--color-action-on-primary);
+
+  /* status tones (fg doubles as text colour, e.g. text-danger) */
+  --color-neutral: var(--color-status-neutral-fg);
+  --color-neutral-bg: var(--color-status-neutral-bg);
+  --color-neutral-border: var(--color-status-neutral-border);
+  --color-neutral-icon: var(--color-status-neutral-icon);
+  --color-info: var(--color-status-info-fg);
+  --color-info-bg: var(--color-status-info-bg);
+  --color-info-border: var(--color-status-info-border);
+  --color-info-icon: var(--color-status-info-icon);
+  --color-pending: var(--color-status-pending-fg);
+  --color-pending-bg: var(--color-status-pending-bg);
+  --color-pending-border: var(--color-status-pending-border);
+  --color-pending-icon: var(--color-status-pending-icon);
+  --color-attention: var(--color-status-attention-fg);
+  --color-attention-bg: var(--color-status-attention-bg);
+  --color-attention-border: var(--color-status-attention-border);
+  --color-attention-icon: var(--color-status-attention-icon);
+  --color-success: var(--color-status-success-fg);
+  --color-success-bg: var(--color-status-success-bg);
+  --color-success-border: var(--color-status-success-border);
+  --color-success-icon: var(--color-status-success-icon);
+  --color-danger: var(--color-status-danger-fg);
+  --color-danger-bg: var(--color-status-danger-bg);
+  --color-danger-border: var(--color-status-danger-border);
+  --color-danger-icon: var(--color-status-danger-icon);
+
+  --font-heading: var(--font-display);
+}
+
+/* Local layout helpers not (yet) in tokens.css. */
+:root {
+  --auth-card-max: 34rem;
+  /* Soft lines behind a centred dialog title, as in Figma. Decoration only. */
+  --dialog-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 110' preserveAspectRatio='none' fill='none' stroke='%2364748b' stroke-opacity='.16'%3E%3Cpath d='M0 30C140 90 260-20 560 50M0 50C150 110 270 0 560 70M0 70C160 130 280 20 560 90M0 90C170 150 290 40 560 110'/%3E%3C/svg%3E");
+  --hero-glow: color-mix(in oklab, var(--color-brand-decorative) 30%, transparent);
+}
+
+/* next/font loads Inter under a hashed family name; point the tokens at it. */
+:root {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-sans);
+}
+
+@layer base {
+  html {
+    /* SC 2.4.11: focused fields never hide under sticky bars. The extra 8px
+       covers each bar's 1px border and the focus ring's outer edge. */
+    scroll-padding-top: calc(var(--layout-topbar-height-mobile) + 8px);
+    scroll-padding-bottom: calc(var(--layout-bottomnav-height) + env(safe-area-inset-bottom) + 8px);
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-top: calc(var(--layout-topbar-height) + 8px);
+      scroll-padding-bottom: 0;
+    }
+  }
+
+  body {
+    background: var(--color-bg-canvas);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  a {
+    color: var(--color-text-link);
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    color: var(--color-text-link-hover);
+  }
+
+  /* SC 2.4.7: visible focus; transparent outline keeps forced-colors working */
+  :focus-visible,
+  /* Chrome: the calendar button inside a date field takes focus without the field matching :focus-visible. */
+  input[type="date"]:focus-within {
+    outline: 2px solid transparent;
+    box-shadow: var(--focus-ring);
+  }
+
+  [tabindex="-1"]:focus {
+    box-shadow: none;
+  }
+}
+
+/* Figma's Wallet goal bar. Decoration only: the value is in the text and the ARIA attributes. */
+.progress-stripes {
+  background: repeating-linear-gradient(115deg, #111 0 10px, #3a3a3a 10px 14px);
+}
+.progress-knob {
+  background: radial-gradient(circle at 35% 30%, #fff, #c9ccd1 55%, #8b9097);
+  border: 1px solid #6b7078;
+}
