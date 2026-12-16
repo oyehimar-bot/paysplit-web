@@ -2,6 +2,8 @@
 
 **Live site:** https://paysplit-web-dun.vercel.app
 
+**Demo video (3:27):** https://drive.google.com/file/d/1tOBzxQ_U_SLOOtdrpCpNhlP8gxn-kOp1/view?usp=sharing
+
 This is the Next.js (App Router) customer app for PaySplit. It contains only the customer app; there are no `/admin/*` routes. Tool choices, trade-offs, the security model and known limits are in [TOOL_CHOICE_WRITEUP.md](./TOOL_CHOICE_WRITEUP.md). Decisions are in [docs/adr](./docs/adr), and the words the app uses are in [docs/GLOSSARY.md](./docs/GLOSSARY.md).
 
 ## Setup
