@@ -63,7 +63,7 @@ The screens follow the supplied Figma. These are the places where they differ on
 | Difference | Reason |
 | --- | --- |
 | The main blue is darker. | White text on Figma's blue fails the WCAG AA contrast requirement. |
-| Sign-up asks for an email address only, with its own step labels. | That is how the API's sign-up works. |
+| Sign-up asks for a name and an email address first. The email code and the password come in later steps, with their own step labels. | That is how the API's sign-up works. |
 | "Log in" and "Continue" instead of "Confirm". | The button says what happens next. |
 | No About, Blog, Contact or app store links. | There is nothing for them to open. |
 | The laptop on the landing page is drawn in CSS and shows this app's own dashboard with sample data. | No image was supplied. |
@@ -93,8 +93,8 @@ The tests cover Minor Unit maths, Split Rule limits, the private-page guard, unc
 
 The browser tests also check part of WCAG 2.2 AA:
 
-- axe finds no A or AA problem on any page at 320, 390, 768, 1024 and 1440 px.
-- No page scrolls sideways at those widths.
+- axe finds no A or AA problem on any page the tests visit, at 320, 390, 768, 1024 and 1440 px.
+- None of those pages scrolls sideways at those widths.
 - Every Tab stop has a visible focus style and isn't fully covered, at 390 and 1440 px.
 - Ten dialogs keep focus inside, close with Escape and return focus.
 - A toast doesn't cover the focused control.
@@ -107,6 +107,6 @@ The browser tests also check part of WCAG 2.2 AA:
 **Not checked:**
 
 - the real API: every response in these tests is mocked. The README lists what was tried by hand against the real one on the live site, and what wasn't,
-- a screen reader, and the full manual WCAG audit, which QA does separately,
+- a screen reader, and a full manual WCAG audit by an outside specialist,
 - Safari, Firefox and real phones, including the camera and photos taken with one,
 - load, and a security test by a third party.
